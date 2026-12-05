@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: true
+permissions:
+  "@prisma/engines":
+    build: true
+  prisma:
+    build: true
+    skills: true
+skills:
+  dirs:
+    - .github/skills
+peerDependencyRules:
+  allowedVersions:
+    eslint: "10"

@@ -1,0 +1,236 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  ELDER
+  MEMBER
+}
+
+enum AccountStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+}
+
+enum DeliveryChannel {
+  EMAIL
+  WHATSAPP
+}
+
+enum RelationshipType {
+  PARENT_OF
+  SPOUSE_OF
+}
+
+enum RsvpStatus {
+  GOING
+  MAYBE
+  NOT_GOING
+}
+
+enum ContributionStatus {
+  PLEDGED
+  CONFIRMED
+}
+
+model User {
+  id                  String          @id @default(cuid())
+  email               String?         @unique
+  phoneWhatsapp       String?         @unique
+  preferredChannel    DeliveryChannel @default(WHATSAPP)
+  passwordHash        String?
+  mustChangePassword  Boolean         @default(true)
+  role                UserRole        @default(MEMBER)
+  status              AccountStatus   @default(PENDING)
+  approvedAt          DateTime?
+  approvedById        String?
+  approvedBy          User?           @relation("ApprovedUsers", fields: [approvedById], references: [id])
+  approvalsGiven      User[]          @relation("ApprovedUsers")
+
+  memberId            String?         @unique
+  member              Member?         @relation(fields: [memberId], references: [id])
+
+  rsvps               EventRsvp[]
+  contributions       Contribution[]
+  auditLogs           AuditLog[]
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+}
+
+model Member {
+  id               String               @id @default(cuid())
+  fullName         String
+  nickname         String?
+  gender           String?              // "MALE" | "FEMALE" | "OTHER"
+  birthYear        Int?
+  isLiving         Boolean              @default(true)
+  isRootAncestor   Boolean              @default(false) // True for Grandfather Mbiine
+  generation       Int                  @default(0)
+  branchOrder      Int                  @default(0)     // Custom ordering of spouses/children
+  avatarUrl        String?
+  bio              String?
+  verifiedByElder  Boolean              @default(false)
+
+  // Unions where this member is Partner A or Partner B
+  unionsAsFirst    FamilyUnion[]        @relation("UnionPartnerA")
+  unionsAsSecond   FamilyUnion[]        @relation("UnionPartnerB")
+
+  // Union this member was born into
+  parentUnionId    String?
+  parentUnion      FamilyUnion?         @relation("UnionChildren", fields: [parentUnionId], references: [id])
+
+  // Opposite relations for FamilyRelationship and FamilyStory
+  outgoingRelationships FamilyRelationship[] @relation("RelationSource")
+  incomingRelationships FamilyRelationship[] @relation("RelationTarget")
+  stories               FamilyStory[]
+
+  user             User?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model FamilyUnion {
+  id               String   @id @default(cuid())
+  unionOrder       Int      @default(1) // e.g., 1st wife/husband, 2nd wife/husband
+  label            String?  // Optional e.g. "House of..."
+  partnerAId       String
+  partnerBId       String?  // Nullable in case only one parent is currently recorded
+
+  partnerA         Member   @relation("UnionPartnerA", fields: [partnerAId], references: [id], onDelete: Cascade)
+  partnerB         Member?  @relation("UnionPartnerB", fields: [partnerBId], references: [id], onDelete: SetNull)
+  children         Member[] @relation("UnionChildren")
+
+  createdAt        DateTime @default(now())
+}
+
+model FamilyRelationship {
+  id                  String           @id @default(cuid())
+  type                RelationshipType
+  sourceMemberId      String
+  targetMemberId      String
+  verified            Boolean          @default(false)
+  createdAt           DateTime         @default(now())
+
+  sourceMember        Member           @relation("RelationSource", fields: [sourceMemberId], references: [id], onDelete: Cascade)
+  targetMember        Member           @relation("RelationTarget", fields: [targetMemberId], references: [id], onDelete: Cascade)
+
+  @@unique([type, sourceMemberId, targetMemberId])
+}
+
+model FamilyStory {
+  id                  String   @id @default(cuid())
+  title               String
+  content             String
+  yearOccurred        Int?
+  isPrivateToFamily   Boolean  @default(true)
+  memberId            String
+  member              Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  createdAt           DateTime @default(now())
+}
+
+model Event {
+  id                  String           @id @default(cuid())
+  title               String
+  description         String?
+  footerNote          String?          // e.g. "Comments, suggestions and contributions are highly encouraged."
+  eventDate           DateTime
+  location            String?
+  currency            String           @default("UGX")
+  targetBudget        BigInt?          // Optional override; otherwise computed from categories
+  isFeatured          Boolean          @default(false)
+
+  budgetCategories    BudgetCategory[]
+  rsvps               EventRsvp[]
+  contributions       Contribution[]
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+}
+
+model BudgetCategory {
+  id                  String       @id @default(cuid())
+  name                String       // e.g. "Food (including Catering)", "Sauce", "Tea Items"
+  sortOrder           Int          @default(0)
+  allocatedAmount     BigInt       @default(0) // Category-level tentative budget shown on poster
+  notes               String?
+  eventId             String
+  event               Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  items               BudgetItem[]
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@unique([eventId, name])
+}
+
+model BudgetItem {
+  id                  String         @id @default(cuid())
+  name                String         // e.g. "Bananas", "Beef", "Cabbage"
+  quantityNote        String?        // e.g. "10 bunches", "30 kg"
+  estimatedAmount     BigInt?        // Null or 0 when bundled under category lump sum or TBD
+  isBundledInCategory Boolean        @default(false) // True for items like Cabbage/Carrots under 100k Vegetables lump sum
+  isPriceTbd          Boolean        @default(false)
+  sortOrder           Int            @default(0)
+  categoryId          String
+  category            BudgetCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+}
+
+model EventRsvp {
+  id                  String     @id @default(cuid())
+  status              RsvpStatus @default(GOING)
+  guestCount          Int        @default(0)
+  note                String?
+  eventId             String
+  userId              String
+  event               Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user                User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt           DateTime   @updatedAt
+
+  @@unique([eventId, userId])
+}
+
+model Contribution {
+  id                  String             @id @default(cuid())
+  amount              BigInt
+  currency            String             @default("UGX")
+  paymentMethod       String?
+  referenceCode       String?
+  note                String?
+  status              ContributionStatus @default(PLEDGED)
+  eventId             String
+  userId              String
+  event               Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt           DateTime           @default(now())
+}
+
+model ThemeConfig {
+  id                  String   @id @default("default")
+  brandName           String   @default("MBIINE")
+  primaryColor        String   @default("#06b6d4") // Cyan
+  secondaryColor      String   @default("#f8fafc") // White
+  accentColor         String   @default("#eab308") // Gold
+  darkSurfaceColor    String   @default("#07131a")
+  lightSurfaceColor   String   @default("#ffffff")
+  defaultMode         String   @default("dark")    // "dark" | "light"
+  allowUserModeSwitch Boolean  @default(true)
+  updatedAt           DateTime @updatedAt
+}
+
+model AuditLog {
+  id                  String   @id @default(cuid())
+  action              String
+  entityType          String
+  entityId            String?
+  details             String?
+  actorId             String
+  actor               User     @relation(fields: [actorId], references: [id])
+  createdAt           DateTime @default(now())
+}

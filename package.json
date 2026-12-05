@@ -1,0 +1,48 @@
+{
+	"name": "mbiine-family",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "prisma generate && next build",
+		"start": "next start",
+		"db:generate": "prisma generate",
+		"db:migrate": "prisma migrate dev",
+		"db:push": "prisma db push",
+		"db:seed": "tsx prisma/seed.ts",
+		"db:studio": "prisma studio"
+	},
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.10.1",
+		"@prisma/client": "^7.10.1",
+		"@react-three/drei": "^10.7.9",
+		"@react-three/fiber": "^9.8.2",
+		"@types/three": "^0.187.0",
+		"bcryptjs": "^3.0.3",
+		"dotenv": "^18.0.10",
+		"lucide-react": "^1.87.0",
+		"next": "^16.5.0",
+		"next-auth": "5.0.0-beta.32",
+		"pdf-lib": "^1.17.1",
+		"pg": "^8.23.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"resend": "^6.41.0",
+		"sonner": "^2.0.8",
+		"three": "^0.187.0",
+		"xlsx": "^0.18.5",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/node": "^26.6.11",
+		"@types/pg": "^8.23.1",
+		"@types/react": "^19.3.3",
+		"eslint": "^10.16.0",
+		"eslint-config-next": "^16.5.0",
+		"prisma": "7.10.1",
+		"tailwindcss": "^4.3.5",
+		"tsx": "^4.23.15",
+		"typescript": "^5.9.3"
+	}
+}

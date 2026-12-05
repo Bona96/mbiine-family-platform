@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mbiine-cyan: #06b6d4;
+  --mbiine-white: #f8fafc;
+  --mbiine-gold: #eab308;
+  --mbiine-surface: #07131a;
+}
+
+@theme inline {
+  --color-mbiine-cyan: var(--mbiine-cyan);
+  --color-mbiine-white: var(--mbiine-white);
+  --color-mbiine-gold: var(--mbiine-gold);
+  --color-mbiine-surface: var(--mbiine-surface);
+}
