@@ -422,7 +422,7 @@ export function MbiineTreeScene({
   };
 
   return (
-    <div className="relative h-[72vh] min-h-[520px] w-full overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-slate-950 via-emerald-950/35 to-stone-950 shadow-2xl">
+    <div className="relative h-[72vh] min-h-130 w-full overflow-hidden rounded-2xl border border-emerald-500/25 bg-linear-to-b from-slate-950 via-emerald-950/35 to-stone-950 shadow-2xl">
       {/* Top Status & Legend */}
       <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-slate-950/80 px-3 py-1 text-xs font-medium text-emerald-200 backdrop-blur">
