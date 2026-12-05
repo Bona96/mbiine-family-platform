@@ -10,7 +10,8 @@
 		"db:migrate": "prisma migrate dev",
 		"db:push": "prisma db push",
 		"db:seed": "tsx prisma/seed.ts",
-		"db:studio": "prisma studio"
+		"db:studio": "prisma studio",
+		"vercel-build": "prisma generate && prisma db push && npx prisma db seed && next build"
 	},
 	"dependencies": {
 		"@prisma/adapter-pg": "^7.10.1",
