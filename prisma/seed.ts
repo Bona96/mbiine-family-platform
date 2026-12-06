@@ -59,7 +59,7 @@ async function main() {
 
   // 2. Root Ancestor & Initial Family Members
   const grandfatherMbiine = await prisma.member.upsert({
-    where: { id: "member-grandfather-mbiine" },
+    where: { id: "mbiine-family-original-01-2026" },
     update: {
       fullName: "Pio Mbiine",
       isRootAncestor: true,
@@ -68,7 +68,7 @@ async function main() {
       verifiedByElder: true,
     },
     create: {
-      id: "member-grandfather-mbiine",
+      id: "mbiine-family-original-01-2026",
       fullName: "Pio Mbiine",
       gender: "MALE",
       isLiving: false,
@@ -102,7 +102,7 @@ async function main() {
   });
 
   const sampleMember = await prisma.member.upsert({
-    where: { id: "mbiine-family-member-01" },
+    where: { id: "mbiine-family-member-01-2026" },
     update: {
       fullName: "Nuwabiine Mbiine Bonaventure",
       generation: 2,
@@ -110,7 +110,7 @@ async function main() {
       verifiedByElder: true,
     },
     create: {
-      id: "mbiine-family-member-01",
+      id: "mbiine-family-member-01-2026",
       fullName: "Nuwabiine Mbiine Bonaventure",
       gender: "MALE",
       isLiving: true,
@@ -124,17 +124,17 @@ async function main() {
 
   // 3. Admin & Elder User Accounts
   const adminUser = await prisma.user.upsert({
-    where: { id: "user-admin-root" },
+    where: { id: "mbiine-admin-01-2026" },
     update: {
-      email: "admin@mbiine.app",
+      email: "mnuwabiine@gmail.com",
       role: "ADMIN",
       status: "APPROVED",
       mustChangePassword: false,
-      memberId: grandfatherMbiine.id,
+      memberId: sampleMember.id,
     },
     create: {
-      id: "user-admin-root",
-      email: "admin@mbiine.app",
+      id: "mbiine-admin-01-2026",
+      email: "mnuwabiine@gmail.com",
       phoneWhatsapp: "+256700000001",
       preferredChannel: "EMAIL",
       passwordHash: adminPasswordHash,
@@ -142,23 +142,23 @@ async function main() {
       role: "ADMIN",
       status: "APPROVED",
       approvedAt: new Date(),
-      memberId: grandfatherMbiine.id,
+      memberId: sampleMember.id,
     },
   });
 
   await prisma.user.upsert({
-    where: { id: "user-elder-one" },
+    where: { id: "mbiine-elder-01-2026" },
     update: {
-      email: "elder1@mbiine.app",
+      email: "nuwagabamcharles@yahoo.com",
       role: "ELDER",
       status: "APPROVED",
       approvedById: adminUser.id,
       memberId: elderOneMember.id,
     },
     create: {
-      id: "user-elder-one",
-      email: "elder1@mbiine.app",
-      phoneWhatsapp: "+256700000002",
+      id: "mbiine-elder-01-2026",
+      email: "nuwagabamcharles@gahoo.com",
+      phoneWhatsapp: "+256777801430",
       preferredChannel: "WHATSAPP",
       passwordHash: elderPasswordHash,
       mustChangePassword: true,
@@ -171,25 +171,25 @@ async function main() {
   });
 
   await prisma.user.upsert({
-    where: { id: "mbiine-family-member-01" },
+    where: { id: "mbiine-family-member-01-2026" },
     update: {
       email: "mnuwabiine@gmail.com",
       role: "MEMBER",
       status: "APPROVED",
-      approvedById: "user-elder-one",
+      approvedById: "mbiine-elder-01-2026",
       memberId: sampleMember.id,
     },
     create: {
-      id: "mbiine-family-member-01",
+      id: "mbiine-family-member-01-2026",
       email: "mnuwabiine@gmail.com",
-      phoneWhatsapp: "+256700000004",
+      phoneWhatsapp: "+256760420592",
       preferredChannel: "WHATSAPP",
       passwordHash: memberPasswordHash,
       mustChangePassword: true,
       role: "MEMBER",
       status: "APPROVED",
       approvedAt: new Date(),
-      approvedById: "user-elder-one",
+      approvedById: "mbiine-elder-01-2026",
       memberId: sampleMember.id,
     },
   });
