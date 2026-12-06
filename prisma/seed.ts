@@ -46,7 +46,7 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      brandName: "MBIINE FAMILY",
+      brandName: "MBIINE",
       primaryColor: "#06b6d4",
       secondaryColor: "#f8fafc",
       accentColor: "#eab308",
@@ -58,7 +58,7 @@ async function main() {
   });
 
   // 2. Root Ancestor & Initial Family Members
-  const grandfatherMbiine = await prisma.member.upsert({
+  await prisma.member.upsert({
     where: { id: "mbiine-family-original-01-2026" },
     update: {
       fullName: "Pio Mbiine",
@@ -122,7 +122,7 @@ async function main() {
     },
   });
 
-  // 3. Admin & Elder User Accounts
+  // 3. Admin, Elder & Sample Member User Accounts
   const adminUser = await prisma.user.upsert({
     where: { id: "mbiine-admin-01-2026" },
     update: {
@@ -173,7 +173,7 @@ async function main() {
   await prisma.user.upsert({
     where: { id: "mbiine-family-member-01-2026" },
     update: {
-      email: "mnuwabiine@gmail.com",
+      email: "member@mbiine.family",
       role: "MEMBER",
       status: "APPROVED",
       approvedById: "mbiine-elder-01-2026",
@@ -181,7 +181,7 @@ async function main() {
     },
     create: {
       id: "mbiine-family-member-01-2026",
-      email: "mnuwabiine@gmail.com",
+      email: "member@mbiine.family",
       phoneWhatsapp: "+256760420592",
       preferredChannel: "WHATSAPP",
       passwordHash: memberPasswordHash,
