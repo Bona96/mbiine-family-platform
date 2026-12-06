@@ -122,6 +122,27 @@ async function main() {
     },
   });
 
+  const sampleMemberTwo = await prisma.member.upsert({
+    where: { id: "mbiine-family-member-02-2026" },
+    update: {
+      fullName: "Sample Mbiine Member",
+      generation: 2,
+      branchOrder: 2,
+      verifiedByElder: true,
+    },
+    create: {
+      id: "mbiine-family-member-02-2026",
+      fullName: "Sample Mbiine Member",
+      gender: "MALE",
+      isLiving: true,
+      isRootAncestor: false,
+      generation: 2,
+      branchOrder: 2,
+      bio: "Approved family member.",
+      verifiedByElder: true,
+    },
+  });
+
   // 3. Admin, Elder & Sample Member User Accounts
   const adminUser = await prisma.user.upsert({
     where: { id: "mbiine-admin-01-2026" },
@@ -177,7 +198,7 @@ async function main() {
       role: "MEMBER",
       status: "APPROVED",
       approvedById: "mbiine-elder-01-2026",
-      memberId: sampleMember.id,
+      memberId: sampleMemberTwo.id,
     },
     create: {
       id: "mbiine-family-member-01-2026",
@@ -190,7 +211,7 @@ async function main() {
       status: "APPROVED",
       approvedAt: new Date(),
       approvedById: "mbiine-elder-01-2026",
-      memberId: sampleMember.id,
+      memberId: sampleMemberTwo.id,
     },
   });
 
