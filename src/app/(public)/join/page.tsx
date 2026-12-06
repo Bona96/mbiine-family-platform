@@ -106,7 +106,7 @@ export default function JoinPage() {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g., Mukama Grace"
+                placeholder="e.g., Nuwabiine Mbiine Bonaventure"
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-white/15 dark:bg-slate-950 dark:text-white"
               />
             </div>
@@ -164,7 +164,7 @@ export default function JoinPage() {
                 required
                 value={relationshipNote}
                 onChange={(e) => setRelationshipNote(e.target.value)}
-                placeholder="e.g., Child of [Parent Name] in [Branch/House]..."
+                placeholder="e.g., Child of [Parent Name]"
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-white/15 dark:bg-slate-950 dark:text-white"
               />
             </div>

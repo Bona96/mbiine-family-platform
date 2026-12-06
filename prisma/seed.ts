@@ -46,7 +46,7 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      brandName: "MBIINE",
+      brandName: "MBIINE FAMILY",
       primaryColor: "#06b6d4",
       secondaryColor: "#f8fafc",
       accentColor: "#eab308",
@@ -157,7 +157,7 @@ async function main() {
     },
     create: {
       id: "mbiine-elder-01-2026",
-      email: "nuwagabamcharles@gahoo.com",
+      email: "nuwagabamcharles@yahoo.com",
       phoneWhatsapp: "+256777801430",
       preferredChannel: "WHATSAPP",
       passwordHash: elderPasswordHash,
@@ -194,7 +194,7 @@ async function main() {
     },
   });
 
-  // 4. December 23 Get-Together Event (9 Poster Categories = 4,500,000 UGX)
+  // 4. December 23 Get-Together Event (8 Updated Budget Categories = 6,000,000 UGX)
   const gatheringEvent = await prisma.event.upsert({
     where: { id: "event-dec-23-gathering" },
     update: {
@@ -205,7 +205,7 @@ async function main() {
       eventDate: new Date("2026-12-23T10:00:00+03:00"),
       location: "Mbiine Family Home",
       currency: "UGX",
-      targetBudget: BigInt(4_500_000),
+      targetBudget: BigInt(6_000_000),
       isFeatured: true,
     },
     create: {
@@ -217,7 +217,7 @@ async function main() {
       eventDate: new Date("2026-12-23T10:00:00+03:00"),
       location: "Mbiine Family Home",
       currency: "UGX",
-      targetBudget: BigInt(4_500_000),
+      targetBudget: BigInt(6_000_000),
       isFeatured: true,
     },
   });
@@ -225,52 +225,54 @@ async function main() {
   const categories: SeedBudgetCategory[] = [
     {
       id: "cat-dec23-food",
-      name: "Food (including Catering)",
+      name: "Food",
       sortOrder: 1,
-      allocatedAmount: 1_200_000,
-      notes: "Includes itemized staples (UGX 780,000) plus catering service allocation.",
+      allocatedAmount: 820_000,
       items: [
-        { id: "item-food-bananas", name: "Bananas", quantityNote: "10 bunches", estimatedAmount: 250_000 },
-        { id: "item-food-rice", name: "Rice", quantityNote: "20 kg", estimatedAmount: 240_000 },
+        { id: "item-food-bananas", name: "Bananas", quantityNote: "10 bunches @ 25,000", estimatedAmount: 250_000 },
+        { id: "item-food-rice", name: "Rice", quantityNote: "20 kg @ 13,000", estimatedAmount: 260_000 },
         { id: "item-food-potatoes", name: "Potatoes", quantityNote: "Sweet potatoes", estimatedAmount: 30_000 },
-        { id: "item-food-irish", name: "Irish potatoes", quantityNote: "Portion", estimatedAmount: 60_000 },
-        { id: "item-food-yams", name: "Yams", quantityNote: "Assorted", estimatedAmount: 10_000 },
+        { id: "item-food-irish", name: "Irish Potatoes", quantityNote: "Portion", estimatedAmount: 60_000 },
+        { id: "item-food-karo", name: "Karo", quantityNote: "10 kg", estimatedAmount: 70_000 },
+        { id: "item-food-yams", name: "Yams", quantityNote: "20 kg", estimatedAmount: 10_000 },
         { id: "item-food-pumpkins", name: "Pumpkins", quantityNote: "Assorted", estimatedAmount: 20_000 },
-        { id: "item-food-macrons", name: "Matooke (Macrons)", quantityNote: "Portion", estimatedAmount: 50_000 },
-        { id: "item-food-gonja", name: "Gonja", quantityNote: "Bunch", estimatedAmount: 50_000 },
-        { id: "item-food-karo", name: "Karo", quantityNote: "10 kg", estimatedAmount: 50_000 },
-        { id: "item-food-chapati", name: "Chapati (Flour)", quantityNote: "2 pkts", estimatedAmount: 20_000 },
+        { id: "item-food-macrons", name: "Macrons", quantityNote: "Portion", estimatedAmount: 50_000 },
+        { id: "item-food-gonja", name: "Gonja", quantityNote: "10 kg", estimatedAmount: 50_000 },
+        { id: "item-food-chapati", name: "Chapati (Flour)", quantityNote: "Flour", estimatedAmount: 20_000 },
       ],
     },
     {
       id: "cat-dec23-sauce",
       name: "Sauce",
       sortOrder: 2,
-      allocatedAmount: 1_580_000,
+      allocatedAmount: 1_835_000,
       items: [
-        { id: "item-sauce-beef", name: "Beef", quantityNote: "30 kg", estimatedAmount: 540_000 },
-        { id: "item-sauce-chicken", name: "Chicken", quantityNote: "15 birds", estimatedAmount: 525_000 },
-        { id: "item-sauce-goat", name: "Goat", quantityNote: "2 goats", estimatedAmount: 400_000 },
-        { id: "item-sauce-beans", name: "Beans (Fresh)", quantityNote: "Portion", estimatedAmount: 30_000 },
-        { id: "item-sauce-peas", name: "Peas (Fresh)", quantityNote: "Portion", estimatedAmount: 50_000 },
-        { id: "item-sauce-gnuts", name: "G-nuts", quantityNote: "Raw groundnuts", estimatedAmount: 30_000 },
+        { id: "item-sauce-beef", name: "Beef", quantityNote: "30 kg @ 20,000", estimatedAmount: 600_000 },
+        { id: "item-sauce-goat", name: "Goat", quantityNote: "2 @ 300,000", estimatedAmount: 600_000 },
+        { id: "item-sauce-chicken", name: "Chicken (Local)", quantityNote: "15 birds @ 35,000", estimatedAmount: 525_000 },
+        { id: "item-sauce-beans", name: "Beans", quantityNote: "Portion", estimatedAmount: 30_000 },
+        { id: "item-sauce-peas", name: "Peas", quantityNote: "Portion", estimatedAmount: 50_000 },
+        { id: "item-sauce-gnuts", name: "G.Nuts", quantityNote: "4 kg @ 7,500", estimatedAmount: 30_000 },
       ],
     },
     {
       id: "cat-dec23-vegetables",
       name: "Vegetables",
       sortOrder: 3,
-      allocatedAmount: 100_000,
-      notes: "Grouped lump-sum allocation covering all 8 fresh vegetable items.",
+      allocatedAmount: 170_000,
       items: [
-        { id: "item-veg-cabbage", name: "Cabbage", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-beetroots", name: "Beetroots", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-greens", name: "Dodo / Spinach / Ebugga", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-entura", name: "Entura / Avocados", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-french-beans", name: "French beans", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-carrots", name: "Carrots", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-onions", name: "Onions", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-veg-tomatoes", name: "Tomatoes", estimatedAmount: 0, isBundledInCategory: true },
+        { id: "item-veg-cabbage", name: "Cabbage", quantityNote: "4", estimatedAmount: 5_000 },
+        { id: "item-veg-beetroots", name: "Beetroots", estimatedAmount: 5_000 },
+        { id: "item-veg-greens", name: "Dodo / Spinach", estimatedAmount: 10_000 },
+        { id: "item-veg-entura", name: "Entura", estimatedAmount: 5_000 },
+        { id: "item-veg-avocados", name: "Avocados", estimatedAmount: 10_000 },
+        { id: "item-veg-french-beans", name: "French Beans", estimatedAmount: 10_000 },
+        { id: "item-veg-carrots", name: "Carrots", estimatedAmount: 10_000 },
+        { id: "item-veg-onions", name: "Onions", estimatedAmount: 30_000 },
+        { id: "item-veg-tomatoes", name: "Tomatoes", estimatedAmount: 50_000 },
+        { id: "item-veg-cauliflower", name: "Cauliflower", estimatedAmount: 10_000 },
+        { id: "item-veg-green-peppers", name: "Green Peppers", estimatedAmount: 5_000 },
+        { id: "item-veg-colored-peppers", name: "Yellow/Red Peppers", estimatedAmount: 20_000 },
       ],
     },
     {
@@ -279,68 +281,78 @@ async function main() {
       sortOrder: 4,
       allocatedAmount: 200_000,
       items: [
-        { id: "item-fruits-melons", name: "Water melons", quantityNote: "4 melons", estimatedAmount: 40_000 },
-        { id: "item-fruits-pineapples", name: "Pineapples", quantityNote: "10 pineapples", estimatedAmount: 30_000 },
-        { id: "item-fruits-mangoes", name: "Mangoes", quantityNote: "Basket", estimatedAmount: 50_000 },
-        { id: "item-fruits-oranges", name: "Oranges", quantityNote: "Portion", estimatedAmount: 20_000 },
-        { id: "item-fruits-passions", name: "Passions", quantityNote: "Basket", estimatedAmount: 30_000 },
+        { id: "item-fruits-pineapples", name: "Pineapple", estimatedAmount: 50_000 },
+        { id: "item-fruits-mangoes", name: "Mangoes", estimatedAmount: 50_000 },
+        { id: "item-fruits-melons", name: "Water Melon", estimatedAmount: 40_000 },
+        { id: "item-fruits-oranges", name: "Oranges", estimatedAmount: 30_000 },
+        { id: "item-fruits-passions", name: "Passions", estimatedAmount: 30_000 },
       ],
     },
     {
       id: "cat-dec23-ebirungo",
       name: "Ebirungo",
       sortOrder: 5,
-      allocatedAmount: 220_000,
+      allocatedAmount: 275_000,
       items: [
-        { id: "item-ebirungo-oil", name: "Cooking oil", quantityNote: "Jerrycan/portion", estimatedAmount: 60_000 },
-        { id: "item-ebirungo-ghee", name: "Cow ghee (Eshabwe)", quantityNote: "4 kg", estimatedAmount: 100_000 },
-        { id: "item-ebirungo-spices", name: "Spices", quantityNote: "Assorted", estimatedAmount: 50_000 },
+        { id: "item-ebirungo-ghee", name: "Cow Ghee", quantityNote: "4 kg", estimatedAmount: 100_000 },
+        { id: "item-ebirungo-oil", name: "Cooking Oil", quantityNote: "2 jerrycans", estimatedAmount: 70_000 },
+        { id: "item-ebirungo-royco", name: "Royco", estimatedAmount: 20_000 },
+        { id: "item-ebirungo-cinnamon", name: "Cinnamon", estimatedAmount: 10_000 },
+        { id: "item-ebirungo-cumin", name: "Cumin", estimatedAmount: 10_000 },
+        { id: "item-ebirungo-mayonnaise", name: "Mayonnaise", estimatedAmount: 35_000 },
+        { id: "item-ebirungo-beef-masala", name: "Beef Masala", estimatedAmount: 10_000 },
+        { id: "item-ebirungo-chicken-masala", name: "Chicken Masala", estimatedAmount: 10_000 },
+        { id: "item-ebirungo-mixed-spices", name: "Mixed Spices", estimatedAmount: 10_000 },
       ],
     },
     {
       id: "cat-dec23-tea-items",
       name: "Tea Items",
       sortOrder: 6,
-      allocatedAmount: 300_000,
-      notes: "Includes morning tea accompaniments from draft sheet plus tea leaves, sugar, and milk.",
+      allocatedAmount: 200_000,
       items: [
         { id: "item-tea-bread", name: "Bread", quantityNote: "10 loaves", estimatedAmount: 50_000 },
         { id: "item-tea-eggs", name: "Eggs", quantityNote: "5 trays", estimatedAmount: 90_000 },
-        { id: "item-tea-roasted-gnuts", name: "Roasted G-nuts", quantityNote: "Portion", estimatedAmount: 30_000 },
-      ],
-    },
-    {
-      id: "cat-dec23-disposables",
-      name: "Disposables",
-      sortOrder: 7,
-      allocatedAmount: 100_000,
-      notes: "Disposable plates, cups, serviettes, and serving ware.",
-      items: [
-        { id: "item-disp-plates-cups", name: "Plates, Cups & Serviettes", estimatedAmount: 0, isBundledInCategory: true },
+        { id: "item-tea-amandazi", name: "Amandazi", estimatedAmount: 30_000 },
+        { id: "item-tea-roasted-gnuts", name: "Roasted G.Nuts", estimatedAmount: 30_000 },
       ],
     },
     {
       id: "cat-dec23-drinks",
       name: "Drinks",
-      sortOrder: 8,
+      sortOrder: 7,
       allocatedAmount: 500_000,
       items: [
         { id: "item-drinks-water", name: "Water", quantityNote: "10 ctns", estimatedAmount: 100_000 },
-        { id: "item-drinks-sodas", name: "Sodas", quantityNote: "10 ctns", estimatedAmount: 100_000 },
-        { id: "item-drinks-beer", name: "Beer", quantityNote: "Covered under 500k Drinks allocation", estimatedAmount: 300_000 },
+        { id: "item-drinks-sodas", name: "Soda", quantityNote: "10 crates", estimatedAmount: 100_000 },
+        { id: "item-drinks-beer", name: "Beer", estimatedAmount: 300_000 },
       ],
     },
     {
-      id: "cat-dec23-tents-chairs",
-      name: "Tents & Chairs",
-      sortOrder: 9,
-      allocatedAmount: 300_000,
+      id: "cat-dec23-others",
+      name: "Others",
+      sortOrder: 8,
+      allocatedAmount: 2_000_000,
       items: [
-        { id: "item-tc-tents", name: "Tents", estimatedAmount: 0, isBundledInCategory: true },
-        { id: "item-tc-chairs", name: "Chairs", estimatedAmount: 0, isBundledInCategory: true },
+        { id: "item-others-tents", name: "Tents", estimatedAmount: 200_000 },
+        { id: "item-others-chairs", name: "Chairs", quantityNote: "150", estimatedAmount: 150_000 },
+        { id: "item-others-toilet-papers", name: "Toilet Papers", quantityNote: "15 ctns", estimatedAmount: 150_000 },
+        { id: "item-others-serviettes", name: "Serviettes", estimatedAmount: 100_000 },
+        { id: "item-others-disposables", name: "Disposables", quantityNote: "Plates, bowls, glasses", estimatedAmount: 100_000 },
+        { id: "item-others-music", name: "Music", estimatedAmount: 500_000 },
+        { id: "item-others-kids", name: "Sweets, Biscuits & Caps for Kids", quantityNote: "Caps and others for kids", estimatedAmount: 300_000 },
+        { id: "item-others-labour", name: "Labour (Catering & Others)", quantityNote: "Catering and others", estimatedAmount: 500_000 },
       ],
     },
   ];
+
+  // Remove any obsolete categories (e.g., previously split Disposables / Tents & Chairs)
+  await prisma.budgetCategory.deleteMany({
+    where: {
+      eventId: gatheringEvent.id,
+      id: { notIn: categories.map((c) => c.id) },
+    },
+  });
 
   for (const cat of categories) {
     await prisma.budgetCategory.upsert({
@@ -359,6 +371,13 @@ async function main() {
         allocatedAmount: BigInt(cat.allocatedAmount),
         notes: cat.notes ?? null,
         eventId: gatheringEvent.id,
+      },
+    });
+
+    await prisma.budgetItem.deleteMany({
+      where: {
+        categoryId: cat.id,
+        id: { notIn: cat.items.map((i) => i.id) },
       },
     });
 
@@ -389,7 +408,7 @@ async function main() {
     }
   }
 
-  console.log("Seed completed: Admin, 1 Elder, sample Member, ThemeConfig, and 9 poster categories (4,500,000 UGX).");
+  console.log("Seed completed: Admin, 1 Elder, sample Member, ThemeConfig, and 8 budget categories (6,000,000 UGX).");
 }
 
 main()
